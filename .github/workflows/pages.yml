@@ -1,0 +1,35 @@
+name: Deploy Map Sprint
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Bundle map and multiplayer assets
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css map.js game.js _site/
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json -o _site/assets/countries-50m.json
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js -o _site/assets/peerjs.min.js
+          curl -fL --retry 3 https://cdn.jsdelivr.net/npm/peerjs@1.5.5/LICENSE -o _site/assets/peerjs-LICENSE.txt
+          python3 -c "import json; d=json.load(open('_site/assets/countries-50m.json')); assert 'countries' in d['objects']"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

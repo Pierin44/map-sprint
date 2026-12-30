@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Map Sprint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand"><span class="logo">◎</span><div><strong>Map Sprint</strong><small>Geography challenge</small></div></div><button id="sound" class="quiet" type="button" aria-pressed="false">Sound off</button></header>
+    <section id="lobby" class="card lobby">
+      <div class="eyebrow">WORLD CHALLENGE</div>
+      <h1>Find the place.</h1>
+      <p>Name the highlighted country or territory as quickly as you can. Keep your streak alive to multiply your score.</p>
+      <label for="nickname">Player name</label>
+      <input id="nickname" maxlength="20" value="Player" autocomplete="nickname">
+      <div class="settings">
+        <div><label for="rounds">Rounds</label><select id="rounds"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+        <div><label for="seconds">Time per round</label><select id="seconds"><option value="10">10 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option></select></div>
+      </div>
+      <label class="check"><input id="territories" type="checkbox" checked> Include territories and islands</label>
+      <button id="solo" class="primary" disabled>Loading map…</button>
+      <div class="divider">Multiplayer</div>
+      <div class="row"><button id="host" disabled>Host room</button><input id="code" placeholder="Room code" maxlength="40" aria-label="Room code"><button id="join" disabled>Join</button></div>
+      <p id="status" role="status">Preparing world map.</p>
+    </section>
+    <section id="waiting" class="card" hidden>
+      <div class="eyebrow">MULTIPLAYER</div><h2>Room lobby</h2>
+      <p>Share this room code with your friends.</p><div class="row"><code id="roomCode"></code><button id="copy">Copy</button></div>
+      <ul id="members"></ul><div class="row"><button id="start" class="primary">Start match</button><button id="leave">Leave</button></div>
+      <p id="roomStatus" role="status"></p>
+    </section>
+    <section id="game" hidden>
+      <div class="hud card"><div><small>Round</small><strong id="round">1 / 20</strong></div><div><small>Score</small><strong id="score">0</strong></div><div><small>Streak</small><strong id="streak">0</strong></div><div><small>Time</small><strong id="time">20.0</strong></div></div>
+      <div class="mapbox"><canvas id="map" aria-label="Globe showing the highlighted location"></canvas><div class="maphint">Drag to rotate · Scroll to zoom</div><button id="resetView" class="mapreset">Reset view</button></div>
+      <div class="track"><div id="bar"></div></div>
+      <div class="card answer"><form id="answerForm" autocomplete="off"><label for="answer">Which place is highlighted?</label><div class="row"><input id="answer" placeholder="Type a country or territory" maxlength="80" autocapitalize="off" spellcheck="false"><button class="primary" type="submit">Submit</button></div></form>
+      <div id="feedback" role="status" aria-live="polite"></div></div>
+      <div class="card"><h3>Leaderboard</h3><ol id="leaders"></ol></div>
+      <button id="quit" class="quiet">Leave game</button>
+    </section>
+    <section id="results" class="card" hidden><div class="eyebrow">MATCH COMPLETE</div><h2>Results</h2><ol id="finalScores"></ol><button id="again" class="primary">Back to lobby</button></section>
+    <footer>Independent geography game · Map data from Natural Earth</footer>
+  </main>
+  <script src="map.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
